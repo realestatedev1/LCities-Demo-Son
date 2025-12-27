@@ -51,9 +51,15 @@ const Footer = () => {
             <ul className="space-y-2 text-gray-400 text-sm">
               <li>Nisbetiye Mahallesi</li>
               <li>Nisbetiye Caddesi No:28/16</li>
-              <li>Etiler, Beşiktaş, İstanbul</li>
+              <li>34340 Etiler, Beşiktaş</li>
+              <li>İstanbul - Türkiye</li>
               <li className="mt-4">Tel: +90 212 324 0 444</li>
               <li>Email: info@legendcities.com.tr</li>
+              <li className="mt-4">
+                <a href="https://www.instagram.com/legendcities" target="_blank" rel="noopener noreferrer" className="hover:text-legend-red transition">
+                  📷 @legendcities
+                </a>
+              </li>
             </ul>
           </div>
         </div>
