@@ -40,10 +40,25 @@ const Home = () => {
       <section className="bg-gradient-to-r from-red-600 to-gray-900 text-white py-20">
         <div className="container mx-auto px-4">
           <div className="max-w-4xl mx-auto text-center">
-            <h1 className="text-5xl md:text-6xl font-bold mb-6" data-testid="hero-title">
-              Live Your Own Legend<br />in Legendary Cities
+            {/* Logo - Marka Vurgusu */}
+            <div className="mb-6 flex justify-center">
+              <img 
+                src="/logo.jpg" 
+                alt="Legend Cities" 
+                className="h-32 w-auto"
+                data-testid="hero-logo"
+              />
+            </div>
+            
+            <h1 className="text-5xl md:text-6xl font-bold mb-4" data-testid="hero-title">
+              <span className="text-white">LEGEND CITIES</span>
             </h1>
-            <p className="text-xl mb-8 text-gray-200" data-testid="hero-subtitle">
+            
+            <p className="text-2xl mb-2 text-gray-200 font-light italic" data-testid="hero-subtitle">
+              Live Your Own Legend in Legendary Cities
+            </p>
+            
+            <p className="text-lg mb-8 text-gray-300">
               1962'den beri gayrimenkul sektöründe güvenilir hizmet
             </p>
 
