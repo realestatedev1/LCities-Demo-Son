@@ -8,9 +8,11 @@ const Footer = () => {
         <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
           {/* About */}
           <div>
-            <h3 className="text-xl font-bold mb-4">
-              <span className="text-red-600">LEGEND</span> CITIES
-            </h3>
+            <img 
+              src="/logo.jpg" 
+              alt="Legend Cities" 
+              className="h-16 w-auto mb-4"
+            />
             <p className="text-gray-400 text-sm">
               Live your own legend in legendary cities
             </p>
