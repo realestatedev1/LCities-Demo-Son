@@ -42,9 +42,16 @@ const Contact = () => {
             <div className="bg-white p-6 rounded-lg shadow-md">
               <h3 className="font-bold text-xl mb-4 text-gray-800">Merkez Ofis</h3>
               <div className="space-y-3 text-gray-600">
-                <p><strong>Adres:</strong><br />Nisbetiye Mahallesi Nisbetiye Caddesi No:28/16<br />Etiler, Beşiktaş, İstanbul</p>
+                <p><strong>Adres:</strong><br />Nisbetiye Mahallesi Nisbetiye Caddesi No:28/16<br />34340 Etiler, Beşiktaş<br />İstanbul - Türkiye</p>
                 <p><strong>Telefon:</strong> +90 212 324 0 444</p>
                 <p><strong>Email:</strong> info@legendcities.com.tr</p>
+                <p><strong>Web:</strong> www.legendcities.com.tr</p>
+                <p>
+                  <strong>Instagram:</strong>{' '}
+                  <a href="https://www.instagram.com/legendcities" target="_blank" rel="noopener noreferrer" className="text-legend-red hover:underline">
+                    @legendcities
+                  </a>
+                </p>
               </div>
             </div>
 
