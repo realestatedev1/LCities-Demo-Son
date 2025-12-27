@@ -51,7 +51,7 @@ const Home = () => {
             </div>
             
             <h1 className="text-5xl md:text-6xl font-bold mb-4" data-testid="hero-title">
-              <span className="text-white">LEGEND CITIES</span>
+              <span className="text-white">Legend Cities</span>
             </h1>
             
             <p className="text-2xl mb-2 text-gray-200 font-light italic" data-testid="hero-subtitle">
