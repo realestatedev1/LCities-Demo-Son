@@ -412,8 +412,8 @@ async def upload_property_image(
     with open(file_path, "wb") as buffer:
         shutil.copyfileobj(file.file, buffer)
     
-    # Update property with new image
-    image_url = f"/uploads/{file_name}"
+    # Update property with new image - USE /api/uploads path for Kubernetes ingress
+    image_url = f"/api/uploads/{file_name}"
     await db.properties.update_one(
         {"id": property_id},
         {"$push": {"images": image_url}}
