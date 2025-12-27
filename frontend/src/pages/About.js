@@ -18,8 +18,8 @@ const About = () => {
               63 yılı aşkın deneyimimizle, müşterilerimize en iyi gayrimenkul çözümlerini sunuyoruz.
             </p>
             <p className="text-gray-700">
-              Türkiye'de faaliyete geçtiğimiz günden bu yana, binlerce mutlu müşteri ve başarılı işlem 
-              gerçekleştirerek sektörde öncü bir konum elde ettik.
+              Türkiye'de Nisbetiye Mahallesi, Etiler'deki merkez ofisimiz başta olmak üzere 
+              binlerce mutlu müşteri ve başarılı işlem gerçekleştirerek sektörde öncü bir konum elde ettik.
             </p>
           </div>
 
