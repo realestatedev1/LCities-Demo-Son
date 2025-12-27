@@ -28,6 +28,11 @@ const Login = () => {
     <div className="min-h-screen flex items-center justify-center bg-gray-100 py-12 px-4">
       <div className="max-w-md w-full bg-white rounded-lg shadow-lg p-8">
         <div className="text-center mb-8">
+          <img 
+            src="/logo.jpg" 
+            alt="Legend Cities" 
+            className="h-20 w-auto mx-auto mb-4"
+          />
           <h2 className="text-3xl font-bold text-gray-800">Admin Girişi</h2>
           <p className="text-gray-600 mt-2">Legend Cities Yönetim Paneli</p>
         </div>
