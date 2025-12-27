@@ -296,15 +296,28 @@ async def create_property(
     """Create new property"""
     franchise_id = current_user.get("franchise_id")
     
-    if current_user["role"] == "franchise_admin" and not franchise_id:
+    # Super admin can create for any franchise, franchise admin only for their own
+    if current_user["role"] == "franchise_admin":
+        if not franchise_id:
+            raise HTTPException(
+                status_code=status.HTTP_400_BAD_REQUEST,
+                detail="Franchise admin must have franchise_id"
+            )
+        final_franchise_id = franchise_id
+    else:
+        # Super admin - use first available franchise for demo
+        franchises = await db.franchises.find_one({})
+        final_franchise_id = franchises["id"] if franchises else None
+    
+    if not final_franchise_id:
         raise HTTPException(
             status_code=status.HTTP_400_BAD_REQUEST,
-            detail="Franchise admin must have franchise_id"
+            detail="No franchise available"
         )
     
     property_obj = Property(
         **property_data.model_dump(),
-        franchise_id=franchise_id if franchise_id else property_data.franchise_id,
+        franchise_id=final_franchise_id,
         created_by=current_user["sub"]
     )
     
