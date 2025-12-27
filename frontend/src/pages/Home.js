@@ -143,7 +143,7 @@ const Home = () => {
               <Link
                 key={property.id}
                 to={`/properties/${property.id}`}
-                className="bg-white rounded-lg shadow-lg overflow-hidden hover:shadow-xl transition"
+                className="bg-white rounded-lg shadow-lg overflow-hidden hover-lift"
                 data-testid={`property-card-${property.id}`}
               >
                 <div className="h-48 bg-gray-300">
