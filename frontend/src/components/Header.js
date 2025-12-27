@@ -18,10 +18,11 @@ const Header = () => {
         <div className="flex items-center justify-between">
           {/* Logo */}
           <Link to="/" className="flex items-center">
-            <div className="text-2xl font-bold">
-              <span className="text-red-600">LEGEND</span>
-              <span className="text-gray-800"> CITIES</span>
-            </div>
+            <img 
+              src="/logo.jpg" 
+              alt="Legend Cities" 
+              className="h-12 w-auto"
+            />
           </Link>
 
           {/* Desktop Menu */}
