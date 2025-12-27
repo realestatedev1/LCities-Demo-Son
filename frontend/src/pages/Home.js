@@ -41,7 +41,7 @@ const Home = () => {
         <div className="container mx-auto px-4">
           <div className="max-w-4xl mx-auto text-center">
             {/* Logo - Marka Vurgusu */}
-            <div className="mb-6 flex justify-center">
+            <div className="mb-6 flex justify-center animate-scaleIn">
               <img 
                 src="/logo.jpg" 
                 alt="Legend Cities" 
@@ -50,15 +50,15 @@ const Home = () => {
               />
             </div>
             
-            <h1 className="text-5xl md:text-6xl font-bold mb-4" data-testid="hero-title">
+            <h1 className="text-5xl md:text-6xl font-bold mb-4 animate-fadeInUp" data-testid="hero-title">
               <span className="text-white">Legend Cities</span>
             </h1>
             
-            <p className="text-2xl mb-2 text-gray-200 font-light italic" data-testid="hero-subtitle">
+            <p className="text-2xl mb-2 text-gray-200 font-light italic animate-fadeInUp animation-delay-200" data-testid="hero-subtitle">
               Live Your Own Legend in Legendary Cities
             </p>
             
-            <p className="text-lg mb-8 text-gray-300">
+            <p className="text-lg mb-8 text-gray-300 animate-fadeInUp animation-delay-400">
               1962'den beri gayrimenkul sektöründe güvenilir hizmet
             </p>
 
