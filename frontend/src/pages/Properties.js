@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useSearchParams, Link } from 'react-router-dom';
 import { propertyAPI } from '../lib/api';
+import { getCities, getDistricts, getNeighborhoods } from '../data/turkeyLocations';
 
 const Properties = () => {
   const [searchParams, setSearchParams] = useSearchParams();
@@ -12,14 +13,54 @@ const Properties = () => {
     category: searchParams.get('category') || '',
     city: searchParams.get('city') || '',
     district: searchParams.get('district') || '',
+    neighborhood: searchParams.get('neighborhood') || '',
     min_price: searchParams.get('min_price') || '',
     max_price: searchParams.get('max_price') || '',
     rooms: searchParams.get('rooms') || '',
   });
 
+  // Dinamik listeler
+  const [cities] = useState(getCities());
+  const [districts, setDistricts] = useState([]);
+  const [neighborhoods, setNeighborhoods] = useState([]);
+
   useEffect(() => {
     loadProperties();
   }, [searchParams]);
+
+  // Şehir değiştiğinde ilçeleri güncelle
+  useEffect(() => {
+    if (filters.city) {
+      const districtList = getDistricts(filters.city);
+      setDistricts(districtList);
+      
+      // Eğer seçili ilçe yeni şehirde yoksa temizle
+      if (filters.district && !districtList.includes(filters.district)) {
+        setFilters(prev => ({ ...prev, district: '', neighborhood: '' }));
+        setNeighborhoods([]);
+      }
+    } else {
+      setDistricts([]);
+      setNeighborhoods([]);
+      setFilters(prev => ({ ...prev, district: '', neighborhood: '' }));
+    }
+  }, [filters.city]);
+
+  // İlçe değiştiğinde mahalleleri güncelle
+  useEffect(() => {
+    if (filters.city && filters.district) {
+      const neighborhoodList = getNeighborhoods(filters.city, filters.district);
+      setNeighborhoods(neighborhoodList);
+      
+      // Eğer seçili mahalle yeni ilçede yoksa temizle
+      if (filters.neighborhood && !neighborhoodList.includes(filters.neighborhood)) {
+        setFilters(prev => ({ ...prev, neighborhood: '' }));
+      }
+    } else {
+      setNeighborhoods([]);
+      setFilters(prev => ({ ...prev, neighborhood: '' }));
+    }
+  }, [filters.city, filters.district]);
 
   const loadProperties = async () => {
     setLoading(true);
