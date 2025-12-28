@@ -5,6 +5,7 @@ import { propertyAPI, franchiseAPI } from '../lib/api';
 const Home = () => {
   const [featuredProperties, setFeaturedProperties] = useState([]);
   const [stats, setStats] = useState({ properties: 150, clients: 5000, experience: 63 });
+  const [currentSlide, setCurrentSlide] = useState(0);
   const [searchParams, setSearchParams] = useState({
     property_type: 'sale',
     category: '',
@@ -12,8 +13,25 @@ const Home = () => {
   });
   const navigate = useNavigate();
 
+  const heroSlides = [
+    { image: '/hero-slider/slide1.jpg', title: 'Modern Lüks Yaşam' },
+    { image: '/hero-slider/slide2.jpg', title: 'Prestijli Binalar' },
+    { image: '/hero-slider/slide3.jpg', title: 'Hayalinizdeki Ev' },
+    { image: '/hero-slider/slide4.jpg', title: 'Mutlu Aileler' },
+    { image: '/hero-slider/slide5.jpg', title: 'Konforlu İç Mekanlar' },
+    { image: '/hero-slider/slide6.jpg', title: 'Şehir Manzaralı' },
+    { image: '/hero-slider/slide7.jpg', title: 'Güvenilir Hizmet' },
+  ];
+
   useEffect(() => {
     loadFeaturedProperties();
+    
+    // Auto-slide every 5 seconds
+    const slideInterval = setInterval(() => {
+      setCurrentSlide((prev) => (prev + 1) % heroSlides.length);
+    }, 5000);
+
+    return () => clearInterval(slideInterval);
   }, []);
 
   const loadFeaturedProperties = async () => {
