@@ -135,7 +135,7 @@ const Home = () => {
 
             {/* Search Bar */}
             <form onSubmit={handleSearch} className="bg-white rounded-lg shadow-2xl p-6 animate-fadeInUp animation-delay-600">
-              <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4">
                 <select
                   className="px-4 py-3 border rounded text-gray-700"
                   value={searchParams.property_type}
@@ -159,14 +159,30 @@ const Home = () => {
                   <option value="tourism">Turizm</option>
                 </select>
 
-                <input
-                  type="text"
-                  placeholder="Şehir"
+                <select
                   className="px-4 py-3 border rounded text-gray-700"
                   value={searchParams.city}
-                  onChange={(e) => setSearchParams({ ...searchParams, city: e.target.value })}
+                  onChange={(e) => setSearchParams({ ...searchParams, city: e.target.value, district: '', neighborhood: '' })}
                   data-testid="search-city"
-                />
+                >
+                  <option value="">Şehir Seçin</option>
+                  {cities.map(city => (
+                    <option key={city} value={city}>{city}</option>
+                  ))}
+                </select>
+
+                <select
+                  className="px-4 py-3 border rounded text-gray-700"
+                  value={searchParams.district}
+                  onChange={(e) => setSearchParams({ ...searchParams, district: e.target.value, neighborhood: '' })}
+                  disabled={!searchParams.city}
+                  data-testid="search-district"
+                >
+                  <option value="">İlçe</option>
+                  {districts.map(district => (
+                    <option key={district} value={district}>{district}</option>
+                  ))}
+                </select>
 
                 <button
                   type="submit"
