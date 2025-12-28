@@ -54,31 +54,53 @@ const Home = () => {
 
   return (
     <div className="min-h-screen">
-      {/* Hero Section */}
-      <section className="bg-gradient-to-r from-red-600 to-gray-900 text-white py-20">
-        <div className="container mx-auto px-4">
-          <div className="max-w-4xl mx-auto text-center">
-            {/* Logo - Marka Vurgusu */}
-            <div className="mb-6 flex justify-center animate-scaleIn">
-              <img 
-                src="/logo.jpg" 
-                alt="Legend Cities" 
-                className="h-32 w-auto"
-                data-testid="hero-logo"
+      {/* Hero Section with Background Slider */}
+      <section className="relative h-screen overflow-hidden">
+        {/* Background Slides */}
+        <div className="absolute inset-0">
+          {heroSlides.map((slide, index) => (
+            <div
+              key={index}
+              className={`absolute inset-0 transition-opacity duration-1000 ${
+                index === currentSlide ? 'opacity-100' : 'opacity-0'
+              }`}
+            >
+              <img
+                src={slide.image}
+                alt={slide.title}
+                className="w-full h-full object-cover"
               />
+              {/* Dark Overlay */}
+              <div className="absolute inset-0 bg-gradient-to-r from-black/70 via-black/50 to-transparent"></div>
             </div>
-            
-            <h1 className="text-5xl md:text-6xl font-bold mb-4 animate-fadeInUp" data-testid="hero-title">
-              <span className="text-white">Legend Cities</span>
-            </h1>
-            
-            <p className="text-2xl mb-2 text-gray-200 font-light italic animate-fadeInUp animation-delay-200" data-testid="hero-subtitle">
-              Live Your Own Legend in Legendary Cities
-            </p>
-            
-            <p className="text-lg mb-8 text-gray-300 animate-fadeInUp animation-delay-400">
-              1962'den beri gayrimenkul sektöründe güvenilir hizmet
-            </p>
+          ))}
+        </div>
+
+        {/* Content Over Slider */}
+        <div className="relative z-10 h-full flex items-center">
+          <div className="container mx-auto px-4">
+            <div className="max-w-4xl">
+              {/* Logo */}
+              <div className="mb-6 animate-scaleIn">
+                <img 
+                  src="/logo.jpg" 
+                  alt="Legend Cities" 
+                  className="h-32 w-auto"
+                  data-testid="hero-logo"
+                />
+              </div>
+              
+              <h1 className="text-5xl md:text-7xl font-bold mb-4 animate-fadeInUp text-white drop-shadow-2xl" data-testid="hero-title">
+                Legend Cities
+              </h1>
+              
+              <p className="text-2xl md:text-3xl mb-2 text-white font-light italic animate-fadeInUp animation-delay-200 drop-shadow-lg" data-testid="hero-subtitle">
+                Live Your Own Legend in Legendary Cities
+              </p>
+              
+              <p className="text-lg md:text-xl mb-8 text-gray-200 animate-fadeInUp animation-delay-400 drop-shadow-md">
+                1962'den beri gayrimenkul sektöründe güvenilir hizmet
+              </p>
 
             {/* Search Bar */}
             <form onSubmit={handleSearch} className="bg-white rounded-lg shadow-xl p-6 mt-8">
