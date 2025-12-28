@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { propertyAPI, franchiseAPI } from '../lib/api';
+import { getCities, getDistricts, getNeighborhoods } from '../data/turkeyLocations';
 
 const Home = () => {
   const [featuredProperties, setFeaturedProperties] = useState([]);
@@ -10,8 +11,15 @@ const Home = () => {
     property_type: 'sale',
     category: '',
     city: '',
+    district: '',
+    neighborhood: '',
   });
   const navigate = useNavigate();
+
+  // Dinamik lokasyon listeleri
+  const [cities] = useState(getCities());
+  const [districts, setDistricts] = useState([]);
+  const [neighborhoods, setNeighborhoods] = useState([]);
 
   const heroSlides = [
     { image: '/hero-slider/slide1.jpg', title: 'Modern Lüks Yaşam' },
@@ -33,6 +41,27 @@ const Home = () => {
 
     return () => clearInterval(slideInterval);
   }, []);
+
+  // Şehir değiştiğinde ilçeleri güncelle
+  useEffect(() => {
+    if (searchParams.city) {
+      const districtList = getDistricts(searchParams.city);
+      setDistricts(districtList);
+    } else {
+      setDistricts([]);
+      setNeighborhoods([]);
+    }
+  }, [searchParams.city]);
+
+  // İlçe değiştiğinde mahalleleri güncelle
+  useEffect(() => {
+    if (searchParams.city && searchParams.district) {
+      const neighborhoodList = getNeighborhoods(searchParams.city, searchParams.district);
+      setNeighborhoods(neighborhoodList);
+    } else {
+      setNeighborhoods([]);
+    }
+  }, [searchParams.city, searchParams.district]);
 
   const loadFeaturedProperties = async () => {
     try {
