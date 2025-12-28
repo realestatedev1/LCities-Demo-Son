@@ -103,7 +103,7 @@ const Home = () => {
               </p>
 
             {/* Search Bar */}
-            <form onSubmit={handleSearch} className="bg-white rounded-lg shadow-xl p-6 mt-8">
+            <form onSubmit={handleSearch} className="bg-white rounded-lg shadow-2xl p-6 animate-fadeInUp animation-delay-600">
               <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
                 <select
                   className="px-4 py-3 border rounded text-gray-700"
@@ -146,6 +146,22 @@ const Home = () => {
                 </button>
               </div>
             </form>
+
+            {/* Slide Indicators */}
+            <div className="flex justify-center gap-2 mt-8">
+              {heroSlides.map((_, index) => (
+                <button
+                  key={index}
+                  onClick={() => setCurrentSlide(index)}
+                  className={`w-3 h-3 rounded-full transition-all ${
+                    index === currentSlide 
+                      ? 'bg-white w-8' 
+                      : 'bg-white/50 hover:bg-white/75'
+                  }`}
+                  aria-label={`Slide ${index + 1}`}
+                />
+              ))}
+            </div>
           </div>
         </div>
       </section>
