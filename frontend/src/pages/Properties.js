@@ -143,24 +143,52 @@ const Properties = () => {
 
                 <div>
                   <label className="block text-sm font-semibold mb-2">Şehir</label>
-                  <input
-                    type="text"
-                    className="w-full px-3 py-2 border rounded"
-                    placeholder="Örn: İstanbul"
+                  <select
+                    className="w-full px-3 py-2 border rounded focus:ring-2 focus:ring-red-600"
                     value={filters.city}
                     onChange={(e) => handleFilterChange('city', e.target.value)}
-                  />
+                  >
+                    <option value="">Şehir Seçin</option>
+                    {cities.map(city => (
+                      <option key={city} value={city}>{city}</option>
+                    ))}
+                  </select>
                 </div>
 
                 <div>
                   <label className="block text-sm font-semibold mb-2">İlçe</label>
-                  <input
-                    type="text"
-                    className="w-full px-3 py-2 border rounded"
-                    placeholder="Örn: Beşiktaş"
+                  <select
+                    className="w-full px-3 py-2 border rounded focus:ring-2 focus:ring-red-600"
                     value={filters.district}
                     onChange={(e) => handleFilterChange('district', e.target.value)}
-                  />
+                    disabled={!filters.city}
+                  >
+                    <option value="">İlçe Seçin</option>
+                    {districts.map(district => (
+                      <option key={district} value={district}>{district}</option>
+                    ))}
+                  </select>
+                  {!filters.city && (
+                    <p className="text-xs text-gray-500 mt-1">Önce şehir seçin</p>
+                  )}
+                </div>
+
+                <div>
+                  <label className="block text-sm font-semibold mb-2">Mahalle</label>
+                  <select
+                    className="w-full px-3 py-2 border rounded focus:ring-2 focus:ring-red-600"
+                    value={filters.neighborhood}
+                    onChange={(e) => handleFilterChange('neighborhood', e.target.value)}
+                    disabled={!filters.district}
+                  >
+                    <option value="">Mahalle Seçin</option>
+                    {neighborhoods.map(neighborhood => (
+                      <option key={neighborhood} value={neighborhood}>{neighborhood}</option>
+                    ))}
+                  </select>
+                  {!filters.district && (
+                    <p className="text-xs text-gray-500 mt-1">Önce ilçe seçin</p>
+                  )}
                 </div>
 
                 <div>
