@@ -78,6 +78,8 @@ const Home = () => {
     if (searchParams.property_type) params.append('property_type', searchParams.property_type);
     if (searchParams.category) params.append('category', searchParams.category);
     if (searchParams.city) params.append('city', searchParams.city);
+    if (searchParams.district) params.append('district', searchParams.district);
+    if (searchParams.neighborhood) params.append('neighborhood', searchParams.neighborhood);
     navigate(`/properties?${params.toString()}`);
   };
 
